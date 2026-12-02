@@ -112,7 +112,7 @@ PlantConditioner::PlantState PlantConditioner::Process() {
     {
         if (!_isTouched) _isTouched = true; // New touch detected
         // 1. Calcolo Delta grezzo (Baseline - Filtered - Offset)
-        _delta = (float)_cap.BaselineData(0) - (float)_cap.FilteredData(0) - (float)_touchThreshold;
+        _delta = (float)_cap.BaselineData(11) - (float)_cap.FilteredData(11) - (float)_touchThreshold;
         // 2. Pre-filtraggio Mediano (rimozione spike elettromagnetici)
         float mf_out = _deltaFilterMF.Process(_delta);
         // 3. Selezione dinamica del filtro IIR in base all'ordine/tipo scelto
