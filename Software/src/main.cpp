@@ -110,7 +110,7 @@ int main() {
     midi_cfg.transport_config.periph = MidiUsbTransport::Config::INTERNAL;
     midi.Init(midi_cfg); // Tolto hw.
 
-    enc.Init(hw.GetPin(14), hw.GetPin(13), hw.GetPin(10));
+    enc.Init(hw.GetPin(8), hw.GetPin(9), hw.GetPin(10));
     menu.Init();
 
     // 1. Crea la configurazione per la nuova classe

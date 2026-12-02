@@ -12,6 +12,11 @@ void PlantConditioner::Init(IIR::FilterType filter_type, daisy::DaisySeed* hw) {
     
     _hw = hw;
 
+    _mpr121ObjConf.transport_config.periph   = daisy::I2CHandle::Config::Peripheral::I2C_4;
+    _mpr121ObjConf.transport_config.speed    = daisy::I2CHandle::Config::Speed::I2C_400KHZ;
+    _mpr121ObjConf.transport_config.scl      = daisy::seed::D13; // oppure Pin(PORTB, 6)
+    _mpr121ObjConf.transport_config.sda      = daisy::seed::D14; // oppure Pin(PORTB, 7)
+    _mpr121ObjConf.transport_config.dev_addr = MPR121_I2CADDR_DEFAULT; // 0x5A
     _mpr121ObjConf.transport_config.speed = daisy::I2CHandle::Config::Speed::I2C_400KHZ;
     if (_cap.Init(_mpr121ObjConf) != daisy::Mpr121I2C::Result::OK)
     {
@@ -103,7 +108,7 @@ void PlantConditioner::SetAllParameters(const PlantParams& params) {
 
 PlantConditioner::PlantState PlantConditioner::Process() {
     float out = _lastFreq;
-    if (_cap.Touched() & _BV(0))
+    if (_cap.Touched() & _BV(11))
     {
         if (!_isTouched) _isTouched = true; // New touch detected
         // 1. Calcolo Delta grezzo (Baseline - Filtered - Offset)
